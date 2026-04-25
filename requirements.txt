@@ -1,0 +1,7 @@
+streamlit>=1.30
+anthropic>=0.40
+pillow
+requests
+presidio-analyzer
+presidio-anonymizer
+pytesseract

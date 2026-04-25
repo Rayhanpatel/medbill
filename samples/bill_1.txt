@@ -1,0 +1,44 @@
+MEMORIAL MERCY HOSPITAL
+123 Health Plaza, Baltimore MD 21201
+Tax ID: 52-1234567    NPI: 1234567890
+Billing: billing@memorialmercy.example
+
+STATEMENT OF CHARGES
+
+Patient:          John A. Smith
+Date of Birth:    1980-01-14
+MRN:              00-4521-887
+Account Number:   A-29384756
+Address:          412 Elm Street, Baltimore MD 21202
+Phone:            (410) 555-0139
+
+Service Date:     2026-03-18
+Billing Date:     2026-03-28
+Payer:            BluePlus Shield PPO
+Network Status:   OUT-OF-NETWORK
+
+Visit Type:       EMERGENCY DEPARTMENT
+
+LINE ITEMS
+==========================================================================
+ #  Date         CPT    Description                            Units  Charge
+ -  ----------   -----  -------------------------------------  -----  ---------
+ 1  2026-03-18   99285  Emergency dept visit, highest level      1    $3,200.00
+ 2  2026-03-18   70450  CT head without contrast                 1    $2,400.00
+ 3  2026-03-18   80053  Comprehensive metabolic panel            1    $  285.00
+ 4  2026-03-18   80048  Basic metabolic panel                    1    $  180.00
+ 5  2026-03-18   80048  Basic metabolic panel                    1    $  180.00
+ 6  2026-03-18   85025  CBC with differential                    1    $  165.00
+ 7  2026-03-18   36415  Venipuncture                             1    $   72.00
+ 8  2026-03-18   93000  EKG with interpretation                  1    $  340.00
+ 9  2026-03-18   99215  Established patient visit, highest lvl   1    $  620.00
+==========================================================================
+
+Diagnosis: J06.9 (Acute upper respiratory infection, unspecified)
+
+TOTALS
+Total charges:            $7,442.00
+Insurance paid:               $0.00
+Patient responsibility:   $7,442.00
+
+PLEASE REMIT WITHIN 30 DAYS
