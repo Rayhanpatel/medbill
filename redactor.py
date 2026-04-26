@@ -97,18 +97,26 @@ _PHI_ENTITIES = [
 
 # Regex pre-pass for bill-specific PHI fields. Preserves the label so the
 # demo visibly shows what was redacted.
+#
+# Value pattern requires uppercase-or-digit start AND at least one digit, so
+# "Account No 5 of 10 visits" doesn't redact "visits". Trailing \b prevents
+# run-on into the next word. (?-i:...) keeps the value case-sensitive even
+# though the label uses re.IGNORECASE.
+_ID_VAL = r"(?-i:(?=[A-Z0-9\-]*\d)[A-Z0-9][A-Z0-9\-]{2,29})\b"
+_DOB_VAL = r"\d[0-9/\-]{3,19}\b"
+
 _PRE_PASS_PATTERNS = [
-    (re.compile(r"(Date of Birth\s*[:#]?\s*)([0-9A-Za-z/\-]{4,20})", re.IGNORECASE), r"\1<DOB_REDACTED>"),
-    (re.compile(r"(DOB\s*[:#]?\s*)([0-9A-Za-z/\-]{4,20})", re.IGNORECASE), r"\1<DOB_REDACTED>"),
-    (re.compile(r"(MRN\s*[:#]?\s*)([A-Za-z0-9\-]{3,30})", re.IGNORECASE), r"\1<MRN_REDACTED>"),
-    (re.compile(r"(Medical Record (?:No|Number|#)\.?\s*[:#]?\s*)([A-Za-z0-9\-]{3,30})", re.IGNORECASE), r"\1<MRN_REDACTED>"),
-    (re.compile(r"(Account\s*(?:Number|No\.?|#)?\s*[:#]?\s*)([A-Za-z0-9\-]{3,30})", re.IGNORECASE), r"\1<ACCOUNT_REDACTED>"),
-    (re.compile(r"(Patient ID\s*[:#]?\s*)([A-Za-z0-9\-]{3,30})", re.IGNORECASE), r"\1<PATIENT_ID_REDACTED>"),
+    (re.compile(r"(Date of Birth\s*[:#]?\s*)(" + _DOB_VAL + ")", re.IGNORECASE), r"\1<DOB_REDACTED>"),
+    (re.compile(r"(DOB\s*[:#]?\s*)(" + _DOB_VAL + ")", re.IGNORECASE), r"\1<DOB_REDACTED>"),
+    (re.compile(r"(MRN\s*[:#]?\s*)(" + _ID_VAL + ")", re.IGNORECASE), r"\1<MRN_REDACTED>"),
+    (re.compile(r"(Medical Record (?:No|Number|#)\.?\s*[:#]?\s*)(" + _ID_VAL + ")", re.IGNORECASE), r"\1<MRN_REDACTED>"),
+    (re.compile(r"(Account\s*(?:Number|No\.?|#)?\s*[:#]?\s*)(" + _ID_VAL + ")", re.IGNORECASE), r"\1<ACCOUNT_REDACTED>"),
+    (re.compile(r"(Patient ID\s*[:#]?\s*)(" + _ID_VAL + ")", re.IGNORECASE), r"\1<PATIENT_ID_REDACTED>"),
     (re.compile(r"(SSN\s*[:#]?\s*)(?:[Xx]{3}-?[Xx]{2}-?)?([0-9\-]{4,})", re.IGNORECASE), r"\1<SSN_REDACTED>"),
-    (re.compile(r"(Polic(?:y|ies?)\s*(?:Number|No\.?|#)?\s*[:#]?\s*)([A-Za-z0-9\-]{3,30})", re.IGNORECASE), r"\1<INSURANCE_ID_REDACTED>"),
-    (re.compile(r"(Group\s*(?:Number|No\.?|#)?\s*[:#]?\s*)([A-Za-z0-9\-]{3,30})", re.IGNORECASE), r"\1<INSURANCE_ID_REDACTED>"),
-    (re.compile(r"(Member\s*(?:ID|Number|No\.?|#)?\s*[:#]?\s*)([A-Za-z0-9\-]{3,30})", re.IGNORECASE), r"\1<INSURANCE_ID_REDACTED>"),
-    (re.compile(r"(Subscriber\s*(?:ID|Number|No\.?|#)?\s*[:#]?\s*)([A-Za-z0-9\-]{3,30})", re.IGNORECASE), r"\1<INSURANCE_ID_REDACTED>"),
+    (re.compile(r"(Polic(?:y|ies?)\s*(?:Number|No\.?|#)?\s*[:#]?\s*)(" + _ID_VAL + ")", re.IGNORECASE), r"\1<INSURANCE_ID_REDACTED>"),
+    (re.compile(r"(Group\s*(?:Number|No\.?|#)?\s*[:#]?\s*)(" + _ID_VAL + ")", re.IGNORECASE), r"\1<INSURANCE_ID_REDACTED>"),
+    (re.compile(r"(Member\s*(?:ID|Number|No\.?|#)?\s*[:#]?\s*)(" + _ID_VAL + ")", re.IGNORECASE), r"\1<INSURANCE_ID_REDACTED>"),
+    (re.compile(r"(Subscriber\s*(?:ID|Number|No\.?|#)?\s*[:#]?\s*)(" + _ID_VAL + ")", re.IGNORECASE), r"\1<INSURANCE_ID_REDACTED>"),
 ]
 
 

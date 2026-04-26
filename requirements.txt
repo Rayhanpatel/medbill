@@ -1,7 +1,12 @@
 streamlit>=1.30
+streamlit-webrtc>=0.47
+av>=12
 anthropic>=0.40
 pillow
 requests
 presidio-analyzer
 presidio-anonymizer
 pytesseract
+
+# dev / test
+pytest>=8

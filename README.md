@@ -156,7 +156,7 @@ Open http://localhost:8501 and click **Use sample bill**.
 | Test | Input | Result |
 |---|---|---|
 | Synthetic bill (planted anomalies) | `samples/bill_1.txt` | 11 HIGH-confidence anomalies, $9,633 overcharge, 62s end-to-end |
-| Real ER bill (Bethesda Regional) | `Test data/test_bill.html` | 7 HIGH-confidence anomalies including all 5 planted patterns, $3,987 overcharge |
+| Real ER bill (Bethesda Regional) | `test_data/test_bill.html` | 7 HIGH-confidence anomalies including all 5 planted patterns, $3,987 overcharge |
 | Clean bill (no anomalies) | 99213 office visit at Medicare rate | 0 anomalies, 0 overcharge — no false positives |
 | MedGemma down (Ollama unreachable) | Any | Method label flips to `Presidio (on-device, MedGemma unavailable)`, redaction still works |
 | Garbage input | Random text | Friendly error in UI, no crash |
@@ -189,7 +189,7 @@ Open http://localhost:8501 and click **Use sample bill**.
 ├── samples/
 │   ├── bill_1.txt               ← synthetic demo fixture
 │   └── README.md
-└── Test data/                   ← real bill fixtures for stress-testing
+└── test_data/                   ← real bill fixtures for stress-testing
     ├── test_bill.html
     ├── test_bill-1.png
     ├── test_bill.pdf
